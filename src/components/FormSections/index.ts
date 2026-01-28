@@ -1,0 +1,13 @@
+export { BasicInfo } from './BasicInfo';
+export { StudyClassification } from './StudyClassification';
+export { StudyDetails } from './StudyDetails';
+export { InclusionExclusion } from './InclusionExclusion';
+export { DataCollection } from './DataCollection';
+export { DataSources } from './DataSources';
+export { ConfidentialitySecurity } from './ConfidentialitySecurity';
+export { DataSharing } from './DataSharing';
+export { RegistryRepository } from './RegistryRepository';
+export { HIPAAWaiver } from './HIPAAWaiver';
+export { ConsentWaiver } from './ConsentWaiver';
+export { ConflictOfInterest } from './ConflictOfInterest';
+export { ReviewDownload } from './ReviewDownload';
