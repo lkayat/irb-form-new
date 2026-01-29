@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { StepIndicator } from './StepIndicator';
 import { useFormData } from '../hooks/useFormData';
 import { BasicInfo } from './FormSections/BasicInfo';
@@ -26,7 +26,23 @@ export const FormWizard: React.FC = () => {
     goToPreviousSection,
     canGoNext,
     canGoPrevious,
+    saveFormData,
+    loadFormData,
   } = useFormData();
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleLoadClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      await loadFormData(file);
+      e.target.value = '';
+    }
+  };
 
   const renderSection = () => {
     const commonProps = {
@@ -76,6 +92,21 @@ export const FormWizard: React.FC = () => {
         <p className="text-gray-600 mt-2">
           UH Chart Review / Data / Specimens Protocol (HRP-503UHDATA)
         </p>
+        <div className="flex justify-center gap-4 mt-4">
+          <button onClick={saveFormData} className="btn-secondary text-sm">
+            Save Progress
+          </button>
+          <button onClick={handleLoadClick} className="btn-secondary text-sm">
+            Load Progress
+          </button>
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={handleFileChange}
+            accept=".json"
+            className="hidden"
+          />
+        </div>
       </header>
 
       <StepIndicator

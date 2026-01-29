@@ -24,6 +24,8 @@ export interface UseFormDataReturn {
   validateCurrentSection: () => ValidationError[];
   validateAllSections: () => ValidationError[];
   isComplete: boolean;
+  saveFormData: () => void;
+  loadFormData: (file: File) => Promise<void>;
 }
 
 export function useFormData(): UseFormDataReturn {
@@ -163,6 +165,25 @@ export function useFormData(): UseFormDataReturn {
 
   const isComplete = validateAllSections().length === 0;
 
+  const saveFormData = useCallback(() => {
+    const dataStr = JSON.stringify(formData, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `irb-form-draft-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, [formData]);
+
+  const loadFormData = useCallback(async (file: File): Promise<void> => {
+    const text = await file.text();
+    const data = JSON.parse(text) as IRBFormData;
+    setFormData(data);
+  }, []);
+
   return {
     formData,
     currentSection,
@@ -177,5 +198,7 @@ export function useFormData(): UseFormDataReturn {
     validateCurrentSection,
     validateAllSections,
     isComplete,
+    saveFormData,
+    loadFormData,
   };
 }
